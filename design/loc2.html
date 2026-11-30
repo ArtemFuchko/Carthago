@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>body{margin:0;background:#0e1013}#s{width:1000px;padding:24px;background:#14161a;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.c svg{width:100%;display:block;border:1px solid #2a2f36}.c div{font-family:JB;font-size:14px;color:#c9c1b2;margin-top:6px}</style></head><body><div id="s"></div>
+<script src="avatars.js"></script><script src="chars_full.js"></script><script src="locations.js"></script><script src="locations2.js"></script><script>
+s.innerHTML=[['car','Сц. 2 · Канцлер у службовому авто'],['exchange','Сц. 4 · Обмінник і бізнес-седан'],['resort','Сц. 6 · Апартаменти на Срібному Перевалі'],['search','Сц. 9 · Обшук Бюро на Перевалі']].map(([k,n])=>`<div class="c">${LOC[k]()}<div>${n}</div></div>`).join('');
+</script></body></html>

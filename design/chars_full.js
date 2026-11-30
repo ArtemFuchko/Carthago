@@ -85,5 +85,5 @@ const FULL = (() => {
     return `<svg viewBox="110 54 180 240" xmlns="http://www.w3.org/2000/svg"><rect x="110" y="54" width="180" height="240" fill="#1a130b"/>${kFace(emo)}
       <path d="M110 296 L110 286 Q150 272 200 270 Q250 272 290 286 L290 296 Z" fill="${SUIT}"/><path d="M184 276 L200 296 L216 276 Z" fill="#ece6da"/><path d="M196 280 L204 280 L203 296 L197 296 Z" fill="#6e1a24"/></svg>`;
   }
-  return { kFront, kSide, kHead };
+  return { kFront, kSide, kHead, kProfile };
 })();
