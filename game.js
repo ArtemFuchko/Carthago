@@ -262,7 +262,7 @@ function startScene(n) {
       <div class="who"><b>КАНЦЛЕР</b><span class="mono" id="whos">ГОЛОС</span></div>
       <div class="say" id="say"></div>
       <div class="task"><div class="k">ДІЯ</div><div class="t" id="task">${def.task}</div></div>
-      <div class="row"><div class="count mono" id="count">ТОРКНИСЬ ТЕКСТУ, ЩОБ ПРОПУСТИТИ</div><button class="go" id="go">ДАЛІ ${IC.arrow('#e9e2d2')}</button></div>
+      <div class="row"><div class="count mono" id="count">ТОРКНИСЬ ТЕКСТУ, ЩОБ ПРОПУСТИТИ</div><button class="go" id="go">ДО СПРАВИ ${IC.arrow('#e9e2d2')}</button></div>
     </div>`);
   CUR = { n, def, phase: 'story', game: null, emo: def.emo, ready: false, s };
   setEmo(def.emo);
@@ -287,11 +287,17 @@ function startScene(n) {
     if (k >= total) { k = total; endType(); }
     render();
   });
-  const endType = () => { k = total; CUR.typing = false; render(); stopType(); $('#count').innerHTML = ''; };
+  const endType = () => { k = total; CUR.typing = false; render(); stopType(); $('#count').innerHTML = ''; if (CUR.phase === 'story') $('#go').classList.add('ready'); };
   tap($('#say'), () => { if (CUR.typing) endType(); });
   tap($('#go'), () => {
     if (CUR.phase === 'story') { if (CUR.typing) endType(); else enterPlay(); }
     else if (CUR.phase === 'play' && CUR.ready) finishScene();
+  });
+  // дотик до ілюстрації в фазі історії: дочитати текст або одразу почати гру (і передати дотик у гру)
+  $('#stage').addEventListener('click', e => {
+    if (CUR.phase !== 'story') return;
+    if (CUR.typing) { endType(); return; }
+    SFX.play('click'); const hit = e.target.closest && e.target.closest('.cover [data-id]'); enterPlay(hit ? hit.dataset.id : null);
   });
   tap($('#pz'), pauseGame);
   listen(document, 'visibilitychange', () => { if (document.hidden && !$('.overlay')) pauseGame(); });
@@ -303,9 +309,10 @@ function angry() {
   if (CUR.emoT) CUR.emoT.fn = () => {};
   CUR.emoT = after(1700, () => { if (CUR) { setEmo(CUR.emo); $('#ava') && $('#ava').classList.remove('bad'); } });
 }
-function enterPlay() {
+function enterPlay(pt) {   // pt: data-id елемента обкладинки, якого торкнулись
   const st = $('#stage');
   CUR.phase = 'play';
+  const go = $('#go'); go.classList.remove('ready'); go.innerHTML = `ДАЛІ ${IC.arrow('#e9e2d2')}`;
   $('#panel').classList.add('compact'); $('#whos').textContent = 'ДІЯ';
   $('#count').innerHTML = '';
   $$('.notif', st).forEach(x => x.remove());
@@ -313,7 +320,12 @@ function enterPlay() {
   if (CUR.def.bg) st.insertBefore(el(`<div class="bgloc">${slice(CUR.def.bg())}</div>`), st.firstChild);
   const g = el('<div class="game fadein"></div>'); st.insertBefore(g, $('#notifs'));
   $('#go').disabled = true;
-  requestAnimationFrame(() => { CUR.game = CUR.def.play(g, API) || {}; });
+  requestAnimationFrame(() => {
+    CUR.game = CUR.def.play(g, API) || {};
+    // той самий елемент (напр. точка на карті) отримує дотик, зроблений ще в фазі історії
+    const h = pt && g.querySelector(`[data-id="${pt}"]`);
+    if (h) h.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  });
 }
 const API = {
   count(h) { $('#count').innerHTML = h; },
