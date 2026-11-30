@@ -2,6 +2,6 @@
 
 Наративна детективна гра для Telegram Mini App. Чотири історії: Канцлер, Кримінал, Мексиканець, Консультант. Твір художній, персонажі та події вигадані.
 
-- `index.html`, `game.js`, `lib/`: гра (Phaser 3)
+- `index.html`, `game.js`, `style.css`: гра (DOM + inline SVG, без рушія); `assets/`: копії шаблонів персонажів і локацій з `design/` та шрифти
 - `design/`: шаблони на апрув (відкрити `design/index.html`)
 - `server/`: сервер на Go для рекордів і Telegram Stars
