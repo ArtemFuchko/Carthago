@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>body{margin:0;background:#0e1013}#s{width:1240px;padding:24px;background:#14161a;color:#e9e2d2}
+h1{font-family:OS;margin:22px 0 12px;color:#d63b30;font-size:32px;letter-spacing:.04em}h1:first-child{margin-top:0}
+.row{display:flex;gap:16px}.fig{background:#1c0b0a;border:1px solid #3a1c18;width:240px;position:relative}.fig svg{width:240px;height:592px;display:block}
+.lbl{font-family:JB;font-size:12px;color:#e9877d;position:absolute;left:10px;top:8px}
+.emo{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1}.e{background:#e9e2d2;padding:8px}.e svg{width:100%;height:250px;display:block}
+.e div,.c div{font-family:OS;font-weight:700;color:#15161a;font-size:19px;margin-top:6px;text-transform:uppercase}.e span,.c span{font-family:JB;font-size:11px;color:#5a5c60;display:block;font-weight:400;text-transform:none}
+.side{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.c{background:#e9e2d2;padding:7px}.c svg{width:100%;height:220px;display:block}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.l svg{width:100%;display:block;border:1px solid #2a2f36}.l div{font-family:JB;font-size:12px;color:#c9c1b2;margin-top:5px}
+.it{display:grid;grid-template-columns:repeat(9,1fr);gap:10px}.i{background:#e9e2d2;padding:6px;text-align:center}.i svg{width:100%;height:110px}.i div{font-family:JB;font-size:10px;color:#15161a}</style></head><body><div id="s">
+<h1>КРИМІНАЛ · «ПОСЕРЕДНИК»</h1><div class="row"><div class="fig"><div class="lbl">СПЕРЕДУ</div><div id="f"></div></div><div class="fig"><div class="lbl">ЗБОКУ</div><div id="sd"></div></div><div class="emo" id="em"></div></div>
+<h1>ДРУГОРЯДНІ</h1><div class="side" id="sc"></div>
+<h1>ЛОКАЦІЇ</h1><div class="g" id="g"></div>
+<h1>ДОКАЗИ</h1><div class="it" id="it"></div></div>
+<script src="avatars.js"></script><script src="side_chars.js"></script><script src="chars_full.js"></script><script src="locations.js"></script><script src="locations2.js"></script><script src="kryminal.js"></script><script>
+f.innerHTML=FULL.krFront(); sd.innerHTML=FULL.krSide();
+em.innerHTML=[['calm','Впевнений','«всі силовики свої»'],['angry','Злий','«мені розповідають казки»'],['fear','Страх','Бюро біля дверей'],['win','Задоволений','гроші до п\'ятого числа']].map(([k,n,d])=>`<div class="e">${FULL.krHead(k)}<div>${n}<span>${d}</span></div></div>`).join('');
+sc.innerHTML=[['prais','Прайс','СЛУЖБА · «НЕ КИПІШУЙ»','#2c63a8'],['akim','Акім','СЛУЖБА · ДАХ','#2c63a8'],['pasha','Паша','ЦЕХ · КОРОБКИ','#4f7a3e'],['bokser','Боксер','БРУДНА РОБОТА','#b52a20'],['meks','Мексиканець','«РЕАКТИВ» · БІЗНЕС','#23875a'],['kons','Консультант','ПОЛІЦІЯ · ДОПОВІДІ','#2c63a8']].map(([k,n,r,c])=>`<div class="c">${SIDE[k]()}<div style="color:${c}">${n}<span>${r}</span></div></div>`).join('');
+g.innerHTML=[['kGarage','Підсобка з телефонами · сц. 1-3, 9'],['kRaid','Кол-центр після обшуку · сц. 4-5'],['kCourt','Центральний районний суд · сц. 4'],['kLeaf','Вітрина LEAF7 · сц. 6'],['kPrint','Цех, абстрактно · сц. 7'],['kStreet','Порожня вулиця · сц. 8'],['kBureau','Двері Бюро · сц. 10']].map(([k,n])=>`<div class="l">${LOC[k]()}<div>${n}</div></div>`).join('');
+it.innerHTML=[['burners','Телефони'],['wallet','Гаманець «Нептун»'],['complaints','П\'ять скарг'],['pass','Перепустка'],['giftbox','Подарунок'],['envelope','Конверт'],['usb','Страховка'],['radio','Рація'],['photo','Фото з наради']].map(([k,n])=>`<div class="i">${ITEMS[k]}<div>${n}</div></div>`).join('');
+</script></body></html>
