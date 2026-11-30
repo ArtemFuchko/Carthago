@@ -1,6 +1,8 @@
 // «Слідство триває»: наративна гра для Telegram Mini App. DOM + inline SVG, без рушія.
 // Шаблони персонажів і локацій: assets/*.js (копії з design/).
 'use strict';
+const EYE_Y = { kantsler: 177, kryminal: 174, meksykanets: 173, konsultant: 182 };
+function barred(svg, k) { const y = EYE_Y[k] || 176; return svg.replace(/<\/svg>\s*$/, `<rect x="112" y="${y - 16}" width="176" height="32" fill="#060606" transform="rotate(-2 200 ${y})"/></svg>`); }
 const tg = window.Telegram && window.Telegram.WebApp;
 try { tg.ready(); tg.expand(); if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch (e) {}
 try { if (tg.isVersionAtLeast && tg.isVersionAtLeast('6.1')) { tg.setHeaderColor('#0e1013'); tg.setBackgroundColor('#0e1013'); } } catch (e) {}
@@ -177,7 +179,7 @@ function showMenu() {
     const done = c.play ? (SAVE.done[c.k] || 0) : 0, st = c.play ? (SAVE.best[c.k] || 0) : 0;
     const fresh = c.play && !done;
     return `<div class="card ${c.play ? '' : 'soon'}" data-k="${c.k}"><div class="pin"></div>
-      <div class="photo">${AV[c.k]()}<div class="bar"></div><div class="tag">${c.tag}</div>${c.play ? '' : '<div class="soonst">СКОРО</div>'}</div>
+      <div class="photo">${barred(AV[c.k](), c.k)}<div class="tag">${c.tag}</div>${c.play ? '' : '<div class="soonst">СКОРО</div>'}</div>
       ${fresh ? '<div class="new">НОВЕ</div>' : ''}
       <div class="nick" style="color:${c.nc}">${c.n}</div><div class="role">${c.r}</div>
       <div class="prog"><div class="segs">${Array.from({ length: c.all }, (_, j) => `<i style="${j < done ? 'background:' + c.c : ''}"></i>`).join('')}</div>
@@ -223,7 +225,7 @@ function showIntro(k) {
   const s = screen('intro', `
     <button class="round back" id="bk" aria-label="Назад">${IC.back}</button>
     <div class="case mono">${CC.caseLine}</div><div class="sp0"></div>
-    <div class="pol"><div class="photo">${CC.heroPic()}<div class="bar"></div></div>
+    <div class="pol"><div class="photo">${barred(CC.heroPic(), CC.heroKey)}</div>
       <div class="cap" style="color:${CC.nameColor}">${CC.cap}</div><div class="role mono">${CC.role} · ${CC.count}${best ? ' · НАЙКРАЩЕ ' + '★'.repeat(best) : ''}</div></div>
     <div class="chapt" style="color:${CC.color}">${CC.arc}</div>
     <div class="lead">${CC.lead}</div>

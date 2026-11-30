@@ -4,6 +4,7 @@
 const SC = chapter('kantsler', {
   hero: 'КАНЦЛЕР', arc: '«ІМПЕРІЯ»', n: 9, color: '#e3a33b', nameColor: '#b0731a',
   head: e => FULL.kHead(e).replace('fill="#1a130b"', 'fill="#4a3822"'),
+  heroKey: 'kantsler',
   heroPic: () => AV.kantsler(),
   caseLine: 'СПРАВА 01 · ЦЕНТРАЛЬНА ПРОКУРАТУРА', cap: 'Канцлер', role: 'ПРОКУРОР', count: 'ДЕВ\'ЯТЬ СЦЕН',
   lead: 'Він сів у крісло без конкурсу і вирішив, що його ніхто не зачепить. Пройди його шлях від призначення до обшуку.',

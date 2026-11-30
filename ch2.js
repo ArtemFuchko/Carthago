@@ -4,6 +4,7 @@
 const SC = chapter('kryminal', {
   hero: 'КРИМІНАЛ', arc: '«ПОСЕРЕДНИК»', n: 10, color: '#d63b30', nameColor: '#b52a20',
   head: e => FULL.krHead(e),
+  heroKey: 'kryminal',
   heroPic: () => AV.kryminal(),
   caseLine: 'СПРАВА 02 · ПОЛІСЬКА ОБЛАСТЬ', cap: 'Кримінал', role: 'ПОСЕРЕДНИК', count: 'ДЕСЯТЬ СЦЕН',
   lead: 'Три вироки за плечима, а всі силовики для нього свої пацани. Він продає дах кол-центрам і певен, що Бюро до нього не дотягнеться.',
