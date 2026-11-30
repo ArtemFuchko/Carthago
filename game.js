@@ -455,7 +455,7 @@ SC[1] = {
     $$('.cl', g).forEach(b => b.addEventListener('click', () => {
       if (found) return;
       if (+b.dataset.i === OK) {
-        found = true; b.classList.add('hit'); b.appendChild(el('<div class="st pop">ВИЖИЛА</div>')); SFX.play('stamp');
+        found = true; b.classList.add('hit'); b.appendChild(el('<div class="st pop">ЛАЗІВКА</div>')); SFX.play('stamp');
         api.count('ЗНАЙДЕНО <b>1</b> / 1'); api.done();
       } else { shake(b); SFX.play('soft'); haptic(); }
     }));

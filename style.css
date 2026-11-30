@@ -150,7 +150,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .law .cl:active{background:rgba(0,0,0,.05)}
 .law .cl i{font-family:JB;font-style:normal;font-size:9px;color:#8a826f;min-width:24px}
 .law .cl.hit{background:rgba(227,163,59,.45)}
-.law .cl .st{position:absolute;right:4px;top:50%;transform:translateY(-50%) rotate(-8deg);border:2px solid var(--red);color:var(--red);font-family:OS;font-weight:700;font-size:10px;letter-spacing:.12em;padding:1px 6px;background:rgba(233,226,210,.85)}
+.law .cl .st{position:absolute;right:4px;top:50%;transform:translateY(-50%) rotate(-8deg);border:2px solid var(--red);color:var(--red);font-family:OS;font-weight:700;font-size:10px;letter-spacing:.12em;padding:1px 6px;background:none;opacity:.8;mix-blend-mode:multiply}
 
 /* ---------- С2: теки ---------- */
 .s2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:6px 10px}
