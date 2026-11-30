@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>body{margin:0;background:#0e1013}
+#s{width:1200px;padding:28px;background:#14161a;color:#e9e2d2;font-family:OS;position:relative}
+h1{margin:0;font-size:40px;letter-spacing:.04em;color:#e3a33b}.sub{font-family:JB;font-size:13px;color:#8b8f96;margin-top:4px}
+.row{display:flex;gap:24px;margin-top:20px}
+.fig{background:#1a130b;border:1px solid #3a2c18;position:relative;width:300px;height:760px}
+.fig svg{width:300px;height:740px;display:block}
+.lbl{font-family:JB;font-size:12px;color:#c9a25a;position:absolute;left:12px;top:10px;letter-spacing:.08em}
+.ruler{position:absolute;right:6px;top:20px;bottom:30px;width:20px;font-family:JB;font-size:9px;color:#6b5a3a}
+.emo{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1}
+.e{background:#e9e2d2;padding:8px}.e svg{width:100%;display:block}
+.e div{font-family:OS;font-weight:700;color:#15161a;font-size:20px;margin-top:6px;text-transform:uppercase}.e span{font-family:JB;font-size:11px;color:#5a5c60;display:block;font-weight:400;text-transform:none}
+</style></head><body><div id="s">
+<h1>КАНЦЛЕР · ШАБЛОН ПЕРСОНАЖА</h1><div class="sub">Прокурор Центральної прокуратури · «Імперія» · колір глави: золото</div>
+<div class="row"><div class="fig"><div class="lbl">СПЕРЕДУ</div><div id="f"></div></div><div class="fig"><div class="lbl">ЗБОКУ</div><div id="sd"></div></div>
+<div class="emo" id="em"></div></div></div>
+<script src="avatars.js"></script><script src="chars_full.js"></script><script>
+f.innerHTML=FULL.kFront(); sd.innerHTML=FULL.kSide();
+em.innerHTML=[['calm','Самовпевнений','звичайний стан, «все під контролем»'],['angry','Злий','коли щось іде не за планом'],['fear','Страх','Бюро на Перевалі, точка Ч'],['win','Задоволений','гроші прийшли, схема працює']].map(([k,n,d])=>`<div class="e">${FULL.kHead(k)}<div>${n}<span>${d}</span></div></div>`).join('');
+</script></body></html>

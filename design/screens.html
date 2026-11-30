@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:OS;font-weight:500;src:url(fonts/oswald-cyrillic-500-normal.woff2),url(fonts/oswald-latin-500-normal.woff2)}
+@font-face{font-family:OS;font-weight:700;src:url(fonts/oswald-cyrillic-700-normal.woff2)}
+@font-face{font-family:OS;font-weight:700;src:url(fonts/oswald-latin-700-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:JB;font-weight:400;src:url(fonts/jetbrains-mono-cyrillic-400-normal.woff2)}
+@font-face{font-family:JB;font-weight:400;src:url(fonts/jetbrains-mono-latin-400-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:JB;font-weight:700;src:url(fonts/jetbrains-mono-cyrillic-700-normal.woff2)}
+@font-face{font-family:JB;font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:PT;font-style:italic;src:url(fonts/pt-serif-cyrillic-400-italic.woff2)}
+@font-face{font-family:PT;font-style:italic;src:url(fonts/pt-serif-latin-400-italic.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:PT;font-style:normal;src:url(fonts/pt-serif-cyrillic-400-normal.woff2)}
+@font-face{font-family:PT;font-style:normal;src:url(fonts/pt-serif-latin-400-normal.woff2);unicode-range:U+0000-00FF}
+:root{--ink:#0e1013;--ink2:#171a1f;--line:#2a2f36;--paper:#e9e2d2;--paper2:#d8cfbb;--text:#efe9dc;--mute:#8b8f96;
+ --red:#d63b30;--amber:#e3a33b;--green:#3fbf7f;--blue:#4c8ddb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;display:flex;gap:40px;padding:0}
+.screen{width:390px;height:844px;position:relative;overflow:hidden;background:var(--ink);color:var(--text);font-family:Inter,sans-serif}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:radial-gradient(#fff 0.6px,transparent 0.7px);background-size:3px 3px;mix-blend-mode:overlay}
+.vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.65))}
+.mono{font-family:JB;letter-spacing:.06em}
+/* ---------- МЕНЮ ---------- */
+.mapbg{position:absolute;inset:0;opacity:.13}
+.head{position:absolute;top:58px;left:22px;right:22px}
+.case{font-size:10px;color:var(--mute)}
+.title{font-family:OS;font-weight:700;font-size:62px;line-height:.92;letter-spacing:.01em;margin-top:10px;text-transform:uppercase}
+.title .t2{color:var(--ink);background:var(--red);padding:0 8px;display:inline-block;margin-top:6px;transform:rotate(-1.2deg)}
+.stamp{position:absolute;right:6px;top:122px;border:2.5px solid var(--red);color:var(--red);font-family:OS;font-weight:700;font-size:15px;padding:3px 9px;letter-spacing:.14em;transform:rotate(9deg);opacity:.85;border-radius:3px}
+.sub{font-family:PT;font-style:italic;font-size:15.5px;color:#cfc7b6;margin-top:14px;line-height:1.35}
+.grid{position:absolute;z-index:1;top:282px;left:16px;right:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.card{background:var(--paper);color:#15161a;padding:7px 7px 9px;border-radius:2px;box-shadow:0 10px 24px rgba(0,0,0,.6);position:relative}
+.card:nth-child(1){transform:rotate(-1.6deg)}.card:nth-child(2){transform:rotate(1.4deg)}.card:nth-child(3){transform:rotate(1deg)}.card:nth-child(4){transform:rotate(-1.2deg)}
+.card .photo{height:140px;overflow:hidden;position:relative;background:#222}
+.card .bar{position:absolute;left:24%;width:52%;top:37px;height:14px;background:#060606;transform:rotate(-2deg)}
+.card .photo svg{width:100%;height:100%;display:block}
+.card .tag{position:absolute;left:6px;bottom:6px;font-family:JB;font-size:8.5px;background:rgba(0,0,0,.75);color:#ddd;padding:2px 5px;letter-spacing:.08em}
+.card .new{position:absolute;right:-6px;top:10px;background:var(--red);color:#fff;font-family:OS;font-weight:700;font-size:11px;letter-spacing:.12em;padding:2px 7px;transform:rotate(6deg)}
+.card .nick{font-family:OS;font-weight:700;font-size:23px;text-transform:uppercase;margin-top:7px;line-height:1}
+.card .role{font-family:JB;font-size:8.6px;color:#5a5c60;margin-top:4px;letter-spacing:.05em}
+.prog{display:flex;align-items:center;gap:6px;margin-top:7px}
+.segs{display:flex;gap:2px;flex:1}.segs i{flex:1;height:5px;background:#c4bba6}
+.stars{font-size:11px;letter-spacing:1px;color:#b7ad97}
+.pin{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a80,#a3160f);box-shadow:0 2px 3px rgba(0,0,0,.6);z-index:3}
+.strings{position:absolute;inset:0;pointer-events:none;z-index:0}
+.bottom{position:absolute;bottom:26px;left:16px;right:16px;display:flex;gap:10px}
+.btn{height:46px;border:1.5px solid #3a3f47;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:OS;font-weight:500;font-size:14px;letter-spacing:.1em;color:#cfc8b8;text-transform:uppercase;background:rgba(20,22,26,.8)}
+.btn.sq{width:46px}.btn.wide{flex:1}
+.btn .lock{opacity:.7}
+.foot{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:8.5px;color:#5b5f66}
+/* ---------- СЦЕНА ---------- */
+.top{position:absolute;top:54px;left:14px;right:14px;display:flex;align-items:center;gap:12px;z-index:5}
+.round{width:38px;height:38px;border-radius:50%;border:1.5px solid #3a3f47;display:flex;align-items:center;justify-content:center;background:rgba(14,16,19,.85)}
+.chap{flex:1}
+.chap b{font-family:OS;font-weight:700;font-size:19px;color:var(--amber);letter-spacing:.06em}
+.chap span{display:block;font-size:9.5px;color:var(--mute);margin-top:1px}
+.sus{position:absolute;top:104px;left:14px;right:14px;display:flex;align-items:center;gap:8px;z-index:5}
+.sus .lbl{font-size:9px;color:#d9a29c}
+.sus .bar{flex:1;display:flex;gap:3px}.sus .bar i{flex:1;height:7px;background:#2a2e34;transform:skewX(-18deg)}
+.sus .bar i.on{background:var(--red);box-shadow:0 0 8px rgba(214,59,48,.6)}
+.map{position:absolute;top:126px;left:0;right:0;height:360px}
+.map svg{width:100%;height:100%}
+.notif{position:absolute;top:170px;right:14px;width:212px;background:rgba(10,12,14,.92);border:1px solid #333a42;border-left:3px solid var(--amber);padding:8px 10px;border-radius:3px;z-index:6;box-shadow:0 8px 20px rgba(0,0,0,.6)}
+.notif .from{font-size:9px;color:var(--amber);display:flex;justify-content:space-between}
+.notif .msg{font-family:JB;font-size:11px;color:#e8e2d4;margin-top:4px;line-height:1.35}
+.panel{position:absolute;left:10px;right:10px;bottom:24px;background:var(--paper);color:#17181b;border-radius:3px;padding:18px 16px 14px;box-shadow:0 -6px 30px rgba(0,0,0,.7);z-index:6}
+.panel:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 25px,rgba(0,0,0,.035) 25px 26px);pointer-events:none}
+.ava{position:absolute;left:14px;top:-34px;width:66px;height:66px;border-radius:50%;overflow:hidden;border:3px solid var(--amber);box-shadow:0 4px 12px rgba(0,0,0,.6);background:#222}
+.ava svg{width:180%;height:180%;margin:-6% 0 0 -40%}
+.who{margin-left:74px;margin-top:-10px;display:flex;align-items:baseline;gap:8px}
+.who b{font-family:OS;font-weight:700;font-size:17px;letter-spacing:.06em}
+.who span{font-size:9px;color:#6a6458}
+.say{font-family:PT;font-style:italic;font-size:15.5px;line-height:1.42;margin-top:14px;color:#1c1c1f}
+.say em{font-style:normal;background:rgba(227,163,59,.35);padding:0 2px}
+.task{margin-top:12px;border-top:1.5px dashed #b4aa94;padding-top:10px;display:flex;gap:10px;align-items:flex-start}
+.task .k{font-family:OS;font-weight:700;font-size:11px;letter-spacing:.12em;background:#17181b;color:var(--paper);padding:3px 6px;white-space:nowrap}
+.task .t{font-family:JB;font-size:10.6px;line-height:1.45;color:#33332f}
+.row{display:flex;gap:8px;margin-top:12px;align-items:center}
+.count{font-family:JB;font-size:10px;color:#6a6458;flex:1}
+.count b{color:var(--red);font-size:13px}
+.go{height:42px;padding:0 20px;background:#17181b;color:var(--paper);display:flex;align-items:center;font-family:OS;font-weight:700;letter-spacing:.14em;font-size:14px;border-radius:2px;gap:8px}
+</style></head><body>
+<script src="portraits.js"></script><script src="avatars.js"></script>
+
+<!-- ================= ГОЛОВНИЙ ЕКРАН ================= -->
+<div class="screen" id="menu">
+  <svg class="mapbg" viewBox="0 0 390 844"><g stroke="#9fb3c8" fill="none" stroke-width="1">
+    <path d="M-10 520 C80 470 140 560 230 500 S360 420 410 470" stroke-width="14" stroke="#4d6a85" opacity=".6"/>
+    <path d="M0 120 L390 180 M0 300 L390 250 M60 0 L120 844 M250 0 L300 844 M0 700 L390 640 M170 0 L150 844 M330 0 L360 844 M0 420 L390 400" />
+    <path d="M0 200 L390 220 M0 600 L390 580 M30 0 L60 844 M210 0 L200 844" stroke-width=".5"/></g></svg>
+  <div class="head">
+    <div class="case mono">КРИМІНАЛЬНЕ ПРОВАДЖЕННЯ № 52017-0914</div>
+    <div class="title">Слідство<br><span class="t2">триває</span></div>
+    <div class="stamp">ТАЄМНО</div>
+    <div class="sub">Четверо людей. Одна схема.<br>Обери, чию історію пройти.</div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <svg class="strings" viewBox="0 0 390 844">
+    <g stroke="#c4231a" stroke-width="1.6" fill="none" opacity=".9">
+      <path d="M101 288 Q195 316 289 286"/><path d="M101 288 Q120 460 103 554"/><path d="M289 286 Q190 440 103 554"/><path d="M289 286 Q300 450 288 556"/><path d="M103 554 Q195 576 288 556"/>
+    </g></svg>
+  <div class="bottom">
+    <div class="btn sq"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#cfc8b8" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></div>
+    <div class="btn wide"><svg class="lock" width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="#cfc8b8" stroke-width="1.8"><rect x="1.5" y="7" width="11" height="8" rx="1"/><path d="M4 7V5a3 3 0 0 1 6 0v2"/></svg>Дошка зв'язків</div>
+    <div class="btn sq"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#cfc8b8" stroke-width="2"><path d="M4 12h16M12 4l8 8-8 8"/></svg></div>
+  </div>
+  <div class="foot mono">Твір художній. Персонажі та події вигадані.</div>
+  <div class="grain"></div>
+</div>
+
+<!-- ================= СЦЕНА ================= -->
+<div class="screen" id="scene">
+  <div class="map"><svg viewBox="0 0 390 360">
+    <defs>
+      <radialGradient id="gG"><stop offset="0" stop-color="#3fbf7f" stop-opacity=".9"/><stop offset="1" stop-color="#3fbf7f" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gR"><stop offset="0" stop-color="#d63b30" stop-opacity=".9"/><stop offset="1" stop-color="#d63b30" stop-opacity="0"/></radialGradient>
+      <pattern id="blk" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1d242a" stroke-width="2"/></pattern>
+    </defs>
+    <rect width="390" height="360" fill="#0c1014"/>
+    <g fill="url(#blk)" stroke="#1f272e" stroke-width="1">
+      <rect x="20" y="70" width="80" height="60"/><rect x="112" y="64" width="70" height="72"/><rect x="198" y="60" width="64" height="56"/><rect x="276" y="56" width="100" height="62"/>
+      <rect x="18" y="146" width="62" height="70"/><rect x="94" y="150" width="96" height="50"/><rect x="292" y="132" width="86" height="80"/>
+      <rect x="30" y="262" width="90" height="80"/><rect x="134" y="282" width="80" height="64"/><rect x="232" y="270" width="70" height="76"/><rect x="316" y="252" width="66" height="94"/>
+    </g>
+    <path d="M-10 236 C70 214 130 262 210 236 S330 196 400 224" stroke="#123344" stroke-width="26" fill="none"/>
+    <path d="M-10 236 C70 214 130 262 210 236 S330 196 400 224" stroke="#1c4a60" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+    <g stroke="#323c46" stroke-width="3" fill="none">
+      <path d="M0 140 L390 124"/><path d="M106 40 L84 360"/><path d="M190 40 L222 360"/><path d="M270 40 L308 360"/><path d="M0 256 L390 250"/>
+    </g>
+    <g font-family="JB" font-size="7.5" fill="#56616c" letter-spacing=".05em">
+      <text x="10" y="134">ПР. МЕТАЛУРГІВ</text><text x="300" y="120">ВУЛ. ЗАВОДСЬКА</text><text x="232" y="244">ЛІВИЙ БЕРЕГ</text><text x="12" y="252">НАБЕРЕЖНА</text>
+    </g>
+    <!-- кутові дужки -->
+    <g stroke="#e3a33b" stroke-width="1.5" fill="none" opacity=".75"><path d="M8 18 v-10 h10 M382 18 v-10 h-10 M8 352 v-10 M8 352 h10 M382 352 v-10 M382 352 h-10"/></g>
+    <text x="16" y="28" font-family="JB" font-size="8.5" fill="#e3a33b" letter-spacing=".1em">ОПЕРАТИВНА КАРТА</text>
+    <!-- наші: зелені -->
+    <g><circle cx="60" cy="100" r="22" fill="url(#gG)"/><circle cx="60" cy="100" r="5" fill="#3fbf7f"/></g>
+    <g><circle cx="150" cy="176" r="22" fill="url(#gG)"/><circle cx="150" cy="176" r="5" fill="#3fbf7f"/></g>
+    <g><circle cx="74" cy="300" r="22" fill="url(#gG)"/><circle cx="74" cy="300" r="5" fill="#3fbf7f"/></g>
+    <g><circle cx="344" cy="300" r="22" fill="url(#gG)"/><circle cx="344" cy="300" r="5" fill="#3fbf7f"/></g>
+    <!-- чужі, вже позначені -->
+    <g><circle cx="48" cy="176" r="24" fill="url(#gR)"/><circle cx="48" cy="176" r="6" fill="#d63b30"/>
+      <g transform="translate(24 190) rotate(-8)"><rect width="52" height="15" fill="none" stroke="#d63b30" stroke-width="1.5"/><text x="26" y="11" text-anchor="middle" font-family="OS" font-weight="700" font-size="9.5" fill="#d63b30" letter-spacing=".12em">ОБШУК</text></g></g>
+    <g><circle cx="180" cy="312" r="24" fill="url(#gR)"/><circle cx="180" cy="312" r="6" fill="#d63b30"/>
+      <g transform="translate(154 324) rotate(5)"><rect width="52" height="15" fill="none" stroke="#d63b30" stroke-width="1.5"/><text x="26" y="11" text-anchor="middle" font-family="OS" font-weight="700" font-size="9.5" fill="#d63b30" letter-spacing=".12em">ОБШУК</text></g></g>
+    <!-- невідомі -->
+    <g><circle cx="336" cy="176" r="15" fill="none" stroke="#e3a33b" stroke-width="2" stroke-dasharray="3 3"/><circle cx="336" cy="176" r="6" fill="#8b8f96"/><circle cx="336" cy="176" r="26" fill="none" stroke="#e3a33b" stroke-width="1" opacity=".45"/></g>
+    <g><circle cx="268" cy="308" r="6" fill="#8b8f96"/><text x="268" y="294" text-anchor="middle" font-family="OS" font-weight="700" font-size="12" fill="#8b8f96">?</text></g>
+    <!-- палець-підказка -->
+    <g transform="translate(330 186)" opacity=".95"><path d="M8 0 C10 0 11 2 11 4 L11 14 L20 15 C24 16 25 19 24 23 L21 34 L6 34 L-1 21 C-2 18 1 16 4 18 L5 19 L5 4 C5 2 6 0 8 0 Z" fill="#efe9dc" stroke="#0c1014" stroke-width="1.5"/></g>
+  </svg></div>
+
+  <div class="top">
+    <div class="round"><svg width="12" height="14"><rect x="1" y="1" width="3.5" height="12" fill="#cfc8b8"/><rect x="7.5" y="1" width="3.5" height="12" fill="#cfc8b8"/></svg></div>
+    <div class="chap"><b>КАНЦЛЕР</b> <span class="mono">«ІМПЕРІЯ» · СЦЕНА 3 / 9 · КОЛ-ЦЕНТРИ</span></div>
+  </div>
+  <div class="sus"><span class="lbl mono">ПІДОЗРА</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+  <div class="notif"><div class="from mono"><span>ФЛЕШ</span><span style="color:#777">02:14</span></div><div class="msg">Заводська, 17 не наша. Там сидять люди Гаріка.</div></div>
+
+  <div class="panel">
+    <div class="ava" id="ava"></div>
+    <div class="who"><b>КАНЦЛЕР</b><span class="mono">ГОЛОС</span></div>
+    <div class="say">Найприбутковіший бізнес у країні: кол-центри. Усі провадження про них тепер ідуть через мене. Флеш перевіряє точку. Якщо вона <em>не наша</em>, вранці туди заходять з обшуком. Гарна картинка для новин, а наші працюють далі.</div>
+    <div class="task"><div class="k">ДІЯ</div><div class="t">Позначай чужі кол-центри: туди підуть з обшуком. Зачепиш свого, і підозра зросте.</div></div>
+    <div class="row"><div class="count mono">ПОЗНАЧЕНО <b>2</b> / 4</div><div class="go">ДАЛІ <svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="#e9e2d2" stroke-width="2"><path d="M0 6h12M7 1l5 5-5 5"/></svg></div></div>
+  </div>
+  <div class="vign" style="z-index:4;background:radial-gradient(ellipse at 50% 35%,transparent 45%,rgba(0,0,0,.55))"></div>
+  <div class="grain" style="z-index:7"></div>
+</div>
+
+<script>
+const chars = [
+  ['kantsler', 'Канцлер', 'ПРОКУРОР · «ІМПЕРІЯ»', '#e3a33b', 0, 9, 0, 'СПРАВА 01'],
+  ['kryminal', 'Кримінал', 'ПОСЕРЕДНИК · «КРИША»', '#d63b30', 3, 10, 1, 'СПРАВА 02'],
+  ['meksykanets', 'Мексиканець', 'БІЗНЕСМЕН · «ЦИФРИ»', '#3fbf7f', 0, 8, 0, 'СПРАВА 03'],
+  ['konsultant', 'Консультант', 'ПОЛІЦЕЙСЬКИЙ · «ДВІ СЛУЖБИ»', '#4c8ddb', 0, 7, 0, 'СПРАВА 04'],
+];
+document.getElementById('grid').innerHTML = chars.map(([k, n, r, c, done, all, st, tag], i) => `
+  <div class="card"><div class="pin"></div>
+    <div class="photo">${AV[k]()}<div class="bar"></div><div class="tag">${tag}</div></div>
+    ${i === 3 ? '<div class="new">НОВЕ</div>' : ''}
+    <div class="nick" style="color:${c === '#e3a33b' ? '#b0731a' : c === '#3fbf7f' ? '#23875a' : c === '#4c8ddb' ? '#2c63a8' : '#b52a20'}">${n}</div>
+    <div class="role">${r}</div>
+    <div class="prog"><div class="segs">${Array.from({ length: all }, (_, j) => `<i style="${j < done ? 'background:' + c : ''}"></i>`).join('')}</div>
+      <div class="stars">${'★'.repeat(st).replace(/★/g, '<span style="color:#c98a1c">★</span>')}${'☆'.repeat(3 - st)}</div></div>
+  </div>`).join('');
+document.getElementById('ava').innerHTML = AV.kantsler();
+</script>
+</body></html>

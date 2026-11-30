@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>body{margin:0;background:#0e1013;font-family:OS}
+#sheet{width:860px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#0e1013}
+.c{background:#e9e2d2;padding:10px 10px 14px}.c svg{width:100%;display:block}
+.n{font-weight:700;font-size:30px;text-transform:uppercase;margin-top:8px;line-height:1}.r{font-family:JB;font-size:12px;color:#55575c;margin-top:4px;letter-spacing:.05em}</style></head><body>
+<div id="sheet"></div><script src="avatars.js"></script><script src="side_chars.js"></script><script>
+const L=[['shef','Шеф','ПОКРОВИТЕЛЬ · ГОЛОС У ТЕЛЕФОНІ','#8a6416'],['muza','Муза','ДРУЖИНА КАНЦЛЕРА · ФОП №1','#a8395c'],['kamrad','Камрад','КУР’ЄР · ЗАБИРАЄ ПАКУНКИ','#5d6e34'],['flesh','Флеш','ПЕРЕВІРЯЄ ТОЧКИ: «НАША ЧИ НІ»','#1f8a80']];
+sheet.innerHTML=L.map(([k,n,r,c])=>`<div class="c">${SIDE[k]()}<div class="n" style="color:${c}">${n}</div><div class="r">${r}</div></div>`).join('');
+</script></body></html>
